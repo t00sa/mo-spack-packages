@@ -390,3 +390,13 @@ class Xios(Package):
             page += 1
 
         return versions
+
+    def patch(self):
+
+        # todo: narrow down version and compiler specs - CCE > 15?
+        if self.spec.satisfies("@3:"):
+            filter_file("#include <vector>",
+                        "#include <vector>\n#include <cstdint>",
+                        "src/filter_graph_types.hpp",
+                        backup=True)
+            
